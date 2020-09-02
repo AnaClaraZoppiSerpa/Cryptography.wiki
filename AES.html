@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>AES</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    span.underline{text-decoration: underline;}
+    div.column{display: inline-block; vertical-align: top; width: 50%;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+  </style>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.11.1/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+   var mathElements = document.getElementsByClassName("math");
+   var macros = [];
+   for (var i = 0; i < mathElements.length; i++) {
+    var texText = mathElements[i].firstChild;
+    if (mathElements[i].tagName == "SPAN") {
+     katex.render(texText.data, mathElements[i], {
+      displayMode: mathElements[i].classList.contains('display'),
+      throwOnError: false,
+      macros: macros,
+      fleqn: false
+     });
+  }}});
+  </script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.11.1/katex.min.css" />
+  <!--[if lt IE 9]>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv-printshiv.min.js"></script>
+  <![endif]-->
+</head>
+<body>
+<p>O <em>Advanced Encryption Standard</em> (AES) <span class="citation" data-cites="AES-FIPS"></span> é um padrão definido pelo Instituto Nacional de Padrões e Tecnologia dos EUA (NIST) para proteção criptográfica de dados eletrônicos. Ele foi definido em 2001, após um longo processo aberto de padronização para substituição do <em>Data Encryption Standard</em> (DES), datado dos anos 70. Ele é uma padronização da família de cifradores de bloco Rijndael <span class="citation" data-cites="DaemenRijmen2002"></span>, baseados em uma rede SPN. No algoritmo abaixo, <span class="math inline">r</span> é a rodada atual, <span class="math inline">R</span> é o número de rodadas, <span class="math inline">k_0</span>, <span class="math inline">k_r</span> e <span class="math inline">k_{R}</span> são as chaves das respectivas rodadas.</p>
+<p><span class="math inline">x</span> (texto claro), <span class="math inline">k_0, k_1, \ldots, k_R</span> (subchaves) <span class="math inline">y</span> (texto cifrado) <span class="math inline">x \leftarrow \texttt{AddRoundKey}(x, k_0)</span> <span class="math inline">x \leftarrow</span> <code>SubBytes</code><span class="math inline">(x)</span> <span class="math inline">x \leftarrow</span> <code>ShiftRows</code><span class="math inline">(x)</span> <span class="math inline">x \leftarrow</span> <code>MixColumns</code><span class="math inline">(x)</span> <span class="math inline">x \leftarrow</span> <code>AddRoundKey</code><span class="math inline">(x, k_r)</span> <span class="math inline">x \leftarrow</span> <code>SubBytes</code><span class="math inline">(x)</span> <span class="math inline">x \leftarrow</span> <code>ShiftRows</code><span class="math inline">(x)</span> <span class="math inline">x \leftarrow</span> <code>AddRoundKey</code><span class="math inline">(x, k_R)</span> <span class="math inline">y \leftarrow x</span> <span class="math inline">y</span></p>
+<p><strong>SubBytes.</strong> Substituir cada byte do estado de acordo com uma <span class="math inline">S</span>-box (<span class="math inline">x_i \leftarrow S(x_i)</span>).</p>
+<p><strong>ShiftRows.</strong> As linhas da matriz sofrem deslocamentos cíclicos, salvo a primeira linha. A segunda é deslocada uma célula para a esquerda, a terceira, duas células para a esquerda, e a quarta, três células para a esquerda.</p>
+<p><strong>MixColumns.</strong> Multiplicação de cada coluna do estado por uma matriz involutória circulante MDS <span class="math inline">MC=(2,3,1,1)</span>, ou seja, cada coluna <span class="math inline">c_i</span> do estado é trocada pela coluna <span class="math inline">m_i = (MC \times c_i)</span>. Essa multiplicação é realizada interpretando os bytes que compõem o estado como polinômios de um <em>corpo finito</em> (Seção <a href="#sec:fundamentos" data-reference-type="ref" data-reference="sec:fundamentos">[sec:fundamentos]</a>).</p>
+<p><strong>AddRoundKey.</strong> Adição em módulo 2 (ou uma operação lógica de ou exclusivo, i.e. XOR) de cada bit do estado com cada bit correspondente da chave da rodada atual.</p>
+</body>
+</html>
