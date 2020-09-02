@@ -1,0 +1,77 @@
+O \textit{Advanced Encryption Standard} (AES)~\cite{AES-FIPS} é um padrão definido pelo Instituto Nacional de Padrões e Tecnologia dos EUA (NIST) para proteção criptográfica de dados eletrônicos. Ele foi definido em 2001, após um longo processo aberto de padronização para substituição do \textit{Data Encryption Standard} (DES), datado dos anos 70. 
+% O AES (Advanced Encryption Standard) é um algoritmo padronizado pelo NIST, sendo um dos mais relevantes no contexto de criptografia simétrica.
+Ele é uma padronização da família de cifradores de bloco Rijndael~\cite{DaemenRijmen2002}, baseados em uma rede SPN.
+%Uma rodada consiste na aplicação sucessiva de 4 etapas: \emph{SubBytes}, \emph{ShiftRows}, \emph{MixColumns} e \emph{AddRoundKey}, salvo a última rodada, que não possui \emph{MixColumns}.
+%Além disso, antes da primeira rodada, é feito um \emph{AddRoundKey}, com o objetivo de misturar a chave primária com o texto claro.
+No algoritmo abaixo, $r$ é a rodada atual, $R$ é o número de rodadas, $k_0$, $k_r$ e $k_{R}$ são as chaves das respectivas rodadas.
+
+%O NIST padroniza quantidades $R$ de rodadas e comprimentos $n_b$ em bits para o bloco a ser encriptado e a chave, existindo assim as variantes AES-128 ($n_b= 128$, $R=10$), AES-192 ($n_b=192$, $R=12$) e AES-256 ($n_b=256$, $R=14$).
+%A $S$-box e outros detalhes, como por exemplo o procedimento para expansão da chave mestra, são detalhados na publicação do NIST referente ao AES~\cite{AES-FIPS}.
+
+\begin{algorithm}
+\scriptsize
+\caption{AES}
+\begin{algorithmic}
+\Require $x$ (texto claro), $k_0, k_1, \ldots, k_R$ (subchaves)
+\Ensure $y$ (texto cifrado)
+\State $x \leftarrow \texttt{AddRoundKey}(x, k_0)$
+ \For {$r$ de $1$ a $R-1$}
+        \State $x \leftarrow$ \texttt{SubBytes}$(x)$
+        \State $x \leftarrow$ \texttt{ShiftRows}$(x)$
+        \State $x \leftarrow$ \texttt{MixColumns}$(x)$
+        \State $x \leftarrow$ \texttt{AddRoundKey}$(x, k_r)$
+  \EndFor
+\State $x \leftarrow$ \texttt{SubBytes}$(x)$
+\State $x \leftarrow$ \texttt{ShiftRows}$(x)$
+\State $x \leftarrow$ \texttt{AddRoundKey}$(x, k_R)$
+\State $y \leftarrow x$
+\Return $y$
+\end{algorithmic}
+\end{algorithm}
+
+%Para melhor compreender o que essas operações fazem, representa-se o estado como uma matriz 4x4 onde cada elemento é um byte. Neste exemplo, consideraremos um estado de 16 bytes, sendo estes $x_0, x_1, \ldots, x_{15}$. Este estado é disposto em 4 colunas, da seguinte forma:
+
+%$\begin{bsmallmatrix}
+%x_0 & x_4 & x_8 & x_{12}\\
+%x_1 & x_5 & x_9 & x_{13}\\
+%x_2 & x_6 & x_{10} & x_{14}\\
+%x_3 & x_7 & x_{11} & x_{15}
+%\end{bsmallmatrix}$
+
+\textbf{SubBytes.} Substituir cada byte do estado de acordo com uma $S$-box ($x_i \leftarrow S(x_i)$).
+
+%\textbf{SubBytes.} Toma cada byte do estado e o substitui por outro de acordo
+%com uma S-Box (ou seja, $x_i \leftarrow S(x_i)$).
+%O novo estado, depois da aplicação de um SubBytes, é, portanto:
+
+%$\begin{bsmallmatrix}
+%S(x_0) & S(x_4) & S(x_8) & S(x_{12})\\
+%S(x_1) & S(x_5) & S(x_9) & S(x_{13})\\
+%S(x_2) & S(x_6) & S(x_{10}) & S(x_{14})\\
+%S(x_3) & S(x_7) & S(x_{11}) & S(x_{15})
+%\end{bsmallmatrix}$
+
+\textbf{ShiftRows.} As linhas da matriz sofrem deslocamentos cíclicos, salvo a primeira linha. A segunda é deslocada uma célula para a esquerda, a terceira, duas células para a esquerda, e a quarta, três células para a esquerda.
+%O resultado disso será então:
+
+%$\begin{bsmallmatrix}
+%S(x_0) & S(x_4) & S(x_8) & S(x_{12})\\
+%S(x_5) & S(x_9) & S(x_{13}) & S(x_{1})\\
+%S(x_{10}) & S(x_{14}) & S(x_{2}) & S(x_{6})\\
+%S(x_{15}) & S(x_3) & S(x_{7}) & S(x_{11})
+%\end{bsmallmatrix}$
+
+\textbf{MixColumns.}
+Multiplicação de cada coluna do estado por uma matriz involutória circulante MDS $MC=(2,3,1,1)$, ou seja, cada coluna $c_i$ do estado é trocada pela coluna $m_i = (MC \times c_i)$.
+Essa multiplicação é realizada interpretando os bytes que compõem o estado como polinômios de um \emph{corpo finito} (Seção~\ref{sec:fundamentos}).
+% A matriz $MC$ é a seguinte:
+% $\begin{bsmallmatrix}
+% 2 & 3 & 1 & 1\\
+% 1 & 2 & 3 & 1\\
+% 1 & 1 & 2 & 3\\
+% 3 & 1 & 1 & 1
+% \end{bsmallmatrix}$
+
+\textbf{AddRoundKey.} Adição em módulo 2 (ou uma operação lógica de ou exclusivo, i.e. XOR) de cada bit do estado com cada bit
+correspondente da chave da rodada atual.
+% Ou seja, sendo $k_r$ a chave da rodada atual e $x_i$ cada byte do estado atual, faz-se $x_i \leftarrow x_i \oplus k_r$.
