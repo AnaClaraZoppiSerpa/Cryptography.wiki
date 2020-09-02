@@ -1,3 +1,7 @@
+```math
+ax+b
+```
+
 O *Advanced Encryption Standard* (AES) [@AES-FIPS] é um padrão definido
 pelo Instituto Nacional de Padrões e Tecnologia dos EUA (NIST) para
 proteção criptográfica de dados eletrônicos. Ele foi definido em 2001,
