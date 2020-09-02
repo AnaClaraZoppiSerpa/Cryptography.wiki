@@ -1,3 +1,7 @@
+```math
+ax+b
+```
+
 O *Advanced Encryption Standard* (AES) [@AES-FIPS] é um padrão definido
 pelo Instituto Nacional de Padrões e Tecnologia dos EUA (NIST) para
 proteção criptográfica de dados eletrônicos. Ele foi definido em 2001,
@@ -5,7 +9,7 @@ após um longo processo aberto de padronização para substituição do *Data
 Encryption Standard* (DES), datado dos anos 70. Ele é uma padronização
 da família de cifradores de bloco Rijndael [@DaemenRijmen2002], baseados
 em uma rede SPN. No algoritmo abaixo, $r$ é a rodada atual, $R$ é o
-número de rodadas, $k_0$, $k_r$ e $k_{R}$ são as chaves das respectivas
+número de rodadas, $`k_0`$, $k_r$ e $k_{R}$ são as chaves das respectivas
 rodadas.
 
 $x$ (texto claro), $k_0, k_1, \ldots, k_R$ (subchaves) $y$ (texto
